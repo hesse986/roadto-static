@@ -428,10 +428,69 @@ def footer():
 #  Page builders
 # --------------------------------------------------------------------------- #
 
+# --------------------------------------------------------------------------- #
+#  Lżejsze zdjęcia (3.12.2026): oryginały z Framera mają po 2–8 MB i 3000–8000 px.
+#  Każdy <img> z /assets/images dostaje warianty WebP 480/960/1600 px (generowane raz,
+#  zapisywane w /assets/images/r/, commitowane) + srcset i sizes. Oryginały zostają.
+# --------------------------------------------------------------------------- #
+_IMG_WIDTHS = (480, 960, 1600)
+_IMG_RE = re.compile(r'<img([^>]*?)\ssrc="(/assets/images/(?!r/)[^"]+\.(?:jpe?g|png|webp))"([^>]*)>', re.I)
+
+
+def _variant(src_url: str, width: int) -> str:
+    from PIL import Image  # tylko przy budowaniu
+    src = SITE / src_url.lstrip("/")
+    name = Path(src_url).stem
+    out_rel = f"/assets/images/r/{name}-{width}.webp"
+    out = SITE / out_rel.lstrip("/")
+    if not out.exists():
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with Image.open(src) as im:
+            im = im.convert("RGBA") if im.mode in ("P", "LA") else im
+            if im.mode == "RGBA":
+                bg = Image.new("RGB", im.size, (245, 241, 232))
+                bg.paste(im, mask=im.split()[-1])
+                im = bg
+            elif im.mode != "RGB":
+                im = im.convert("RGB")
+            if im.width > width:
+                im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+            im.save(out, "WEBP", quality=78, method=6)
+    return out_rel
+
+
+def _sizes_for(attrs: str, html_before: str) -> str:
+    tail = html_before[-400:]
+    if 'footer__gallery' in tail:
+        return "(max-width: 600px) 33vw, 160px"
+    if 'hero__media' in tail:
+        return "100vw"
+    return "(max-width: 760px) 100vw, 760px"
+
+
+def _optimize_images(html: str) -> str:
+    out, pos = [], 0
+    for m in _IMG_RE.finditer(html):
+        pre, src, post = m.group(1), m.group(2), m.group(3)
+        if not (SITE / src.lstrip("/")).exists():
+            continue
+        sizes = _sizes_for(pre + post, html[:m.start()])
+        widths = (480, 960) if sizes.startswith("(max-width: 600px) 33vw") else _IMG_WIDTHS
+        srcset = ", ".join(f"{_variant(src, w)} {w}w" for w in widths)
+        extra = ' decoding="async"'
+        if sizes == "100vw" and "loading=" not in pre + post:
+            extra += ' fetchpriority="high"'
+        out.append(html[pos:m.start()])
+        out.append(f'<img{pre} src="{_variant(src, widths[-1])}" srcset="{srcset}" sizes="{sizes}"{extra}{post}>')
+        pos = m.end()
+    out.append(html[pos:])
+    return "".join(out)
+
+
 def write(rel_path: str, html: str):
     out = SITE / rel_path
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(html, encoding="utf-8")
+    out.write_text(_optimize_images(html), encoding="utf-8")
     return rel_path
 
 
