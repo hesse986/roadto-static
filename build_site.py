@@ -37,15 +37,15 @@ IMG = "/assets/images/framer"
 SECTIONS = [
     ("trasy",           "Trasy",             f"{IMG}/N8r3L6juAZsihso94JAF3tsgkuY.jpg",
         "Warianty wejścia: Machame, Marangu, Lemosho i pozostałe trasy."),
-    ("trening",         "Trening",           f"{IMG}/ptt1MbUgNPHImTFg0hHE1hSa1eA.jpg",
+    ("trening",         "Trening",           f"{IMG}/PTH4PqlrDKRzJP38AL4fdAwWa5Y.jpg",
         "Wydolność, siła i regeneracja — jak przygotować ciało do wyprawy."),
-    ("dieta",           "Dieta",             f"{IMG}/H0PBmA3u828lCjParlI7uB0qzdc.jpg",
+    ("dieta",           "Dieta",             f"{IMG}/DO5KszuS4VeDpZbYZmZy537D2Tg.jpg",
         "Energia, nawodnienie i elektrolity przed wyjazdem i w górach."),
-    ("zdrowie",         "Zdrowie",           f"{IMG}/R1LUoxtFgShPAKFDTJXbUYAUk.jpg",
+    ("zdrowie",         "Zdrowie",           f"{IMG}/J5rg84eEDkWoETzp7KglqqVuqCY.png",
         "Wysokość, aklimatyzacja i bezpieczeństwo na szlaku."),
-    ("oddychanie",      "Oddychanie",        f"{IMG}/6uTG5GAXs3pYhPjUayKYtk1OqX8.jpg",
+    ("oddychanie",      "Oddychanie",        f"{IMG}/sNRjOY7uyZsDQjCmlHbAKwXMQ.jpg",
         "Techniki oddechowe na szlak — i na co dzień."),
-    ("sprzet",          "Sprzęt",            f"{IMG}/fytbLmLZUxa0J5Ki5kxiopTog.jpg",
+    ("sprzet",          "Sprzęt",            f"{IMG}/3JsqVojLMZvjjHN4RdxnfDyOk.jpg",
         "Co spakować i jak przygotować ekwipunek na Kilimandżaro."),
     ("safari-atrakcje", "Safari i atrakcje", f"{IMG}/JaRO5dK2imchTtLi1gO4U6411o.jpg",
         "Co zobaczyć w Tanzanii po zejściu z góry."),
@@ -71,49 +71,49 @@ LOGISTYKA_INTRO = (
 
 # title / hero / description / source for each page; "kind" = leaf | hub
 PAGES = {
-    "kilimandzaro/dieta":      dict(title="Dieta", hero=f"{IMG}/H0PBmA3u828lCjParlI7uB0qzdc.jpg", kind="leaf", parent=("Kilimandżaro", "/kilimandzaro/")),
-    "kilimandzaro/zdrowie":    dict(title="Zdrowie", hero=f"{IMG}/R1LUoxtFgShPAKFDTJXbUYAUk.jpg", kind="leaf", parent=("Kilimandżaro", "/kilimandzaro/")),
-    "kilimandzaro/oddychanie": dict(title="Oddychanie", hero=f"{IMG}/6uTG5GAXs3pYhPjUayKYtk1OqX8.jpg", kind="leaf", parent=("Kilimandżaro", "/kilimandzaro/")),
-    "kilimandzaro/sprzet":     dict(title="Sprzęt", hero=f"{IMG}/fytbLmLZUxa0J5Ki5kxiopTog.jpg", kind="leaf", parent=("Kilimandżaro", "/kilimandzaro/")),
-    "kilimandzaro/logistyka":  dict(title="Logistyka", hero=f"{IMG}/fAOAXfHCeMpDiLn9f2Aqhivwc.jpg", kind="leaf", parent=("Kilimandżaro", "/kilimandzaro/")),
+    "kilimandzaro/dieta":      dict(title="Dieta", hero=f"{IMG}/DO5KszuS4VeDpZbYZmZy537D2Tg.jpg", kind="leaf", parent=("Kilimandżaro", "/kilimandzaro/")),
+    "kilimandzaro/zdrowie":    dict(title="Zdrowie", hero=f"{IMG}/J5rg84eEDkWoETzp7KglqqVuqCY.png", kind="leaf", parent=("Kilimandżaro", "/kilimandzaro/")),
+    "kilimandzaro/oddychanie": dict(title="Oddychanie", hero=f"{IMG}/sNRjOY7uyZsDQjCmlHbAKwXMQ.jpg", kind="leaf", parent=("Kilimandżaro", "/kilimandzaro/")),
+    "kilimandzaro/sprzet":     dict(title="Sprzęt", hero=f"{IMG}/3JsqVojLMZvjjHN4RdxnfDyOk.jpg", kind="leaf", parent=("Kilimandżaro", "/kilimandzaro/")),
+    "kilimandzaro/logistyka":  dict(title="Logistyka", hero=f"{IMG}/OCowHQSdGukpCmbGMbp3zG4pFd0.jpg", kind="leaf", parent=("Kilimandżaro", "/kilimandzaro/")),
     "kilimandzaro/safari-atrakcje": dict(title="Safari i atrakcje", hero=f"{IMG}/JaRO5dK2imchTtLi1gO4U6411o.jpg", kind="leaf", parent=("Kilimandżaro", "/kilimandzaro/")),
 
     "kilimandzaro/trening": dict(
-        title="Trening", hero=f"{IMG}/ptt1MbUgNPHImTFg0hHE1hSa1eA.jpg", kind="hub",
+        title="Trening", hero=f"{IMG}/PTH4PqlrDKRzJP38AL4fdAwWa5Y.jpg", kind="hub",
         parent=("Kilimandżaro", "/kilimandzaro/"),
         children=[
-            ("Trening wydolnościowy", "/kilimandzaro/trening/wydolnosciowy/", "Serce, płuca i baza tlenowa.", f"{IMG}/WZ6tlnrd8xNMH2I5zl26dv1xRg.jpg"),
-            ("Trening oporowy",       "/kilimandzaro/trening/oporowy/",       "Siła nóg, pleców i tułowia.", f"{IMG}/luNxOWwpbFhvfKuIy3kkUVInMY.jpg"),
-            ("Regeneracja",           "/kilimandzaro/trening/regeneracja/",   "Odpoczynek, który buduje formę.", f"{IMG}/fytbLmLZUxa0J5Ki5kxiopTog.jpg"),
+            ("Trening wydolnościowy", "/kilimandzaro/trening/wydolnosciowy/", "Serce, płuca i baza tlenowa.", f"{IMG}/WfZVJEYQHluOuGLrCimlJRHdgg.jpg"),
+            ("Trening oporowy",       "/kilimandzaro/trening/oporowy/",       "Siła nóg, pleców i tułowia.", f"{IMG}/oaRhhnXe0kJ7TaAXm2P5iZL0vQ.jpg"),
+            ("Regeneracja",           "/kilimandzaro/trening/regeneracja/",   "Odpoczynek, który buduje formę.", f"{IMG}/PUpBwvzWQwNHvSbSErK4aNauF4.jpg"),
         ]),
-    "kilimandzaro/trening/regeneracja": dict(title="Regeneracja", hero=f"{IMG}/fytbLmLZUxa0J5Ki5kxiopTog.jpg", kind="leaf", parent=("Trening", "/kilimandzaro/trening/")),
+    "kilimandzaro/trening/regeneracja": dict(title="Regeneracja", hero=f"{IMG}/PUpBwvzWQwNHvSbSErK4aNauF4.jpg", kind="leaf", parent=("Trening", "/kilimandzaro/trening/")),
 
     "kilimandzaro/trening/wydolnosciowy": dict(
-        title="Trening wydolnościowy", hero=f"{IMG}/WZ6tlnrd8xNMH2I5zl26dv1xRg.jpg", kind="hub",
+        title="Trening wydolnościowy", hero=f"{IMG}/WfZVJEYQHluOuGLrCimlJRHdgg.jpg", kind="hub",
         parent=("Trening", "/kilimandzaro/trening/"),
         children=[
-            ("Strefy tętna",                "/kilimandzaro/trening/wydolnosciowy/strefy-tetna/",        "Jak czytać i trenować w strefach.", f"{IMG}/ptt1MbUgNPHImTFg0hHE1hSa1eA.jpg"),
-            ("Czynniki wpływające",         "/kilimandzaro/trening/wydolnosciowy/czynniki-wplywajace/", "Co realnie podnosi wydolność.", f"{IMG}/WZ6tlnrd8xNMH2I5zl26dv1xRg.jpg"),
+            ("Strefy tętna",                "/kilimandzaro/trening/wydolnosciowy/strefy-tetna/",        "Jak czytać i trenować w strefach.", f"{IMG}/6b2f1WyBiL6sxFxhAdxatYLPYQE.jpg"),
+            ("Czynniki wpływające",         "/kilimandzaro/trening/wydolnosciowy/czynniki-wplywajace/", "Co realnie podnosi wydolność.", f"{IMG}/d14dAiWQX8VksLF4hQwqBmNmQ.jpg"),
         ]),
-    "kilimandzaro/trening/wydolnosciowy/strefy-tetna":        dict(title="Strefy tętna", hero=f"{IMG}/ptt1MbUgNPHImTFg0hHE1hSa1eA.jpg", kind="leaf", parent=("Trening wydolnościowy", "/kilimandzaro/trening/wydolnosciowy/")),
-    "kilimandzaro/trening/wydolnosciowy/czynniki-wplywajace": dict(title="Czynniki wpływające na wydolność", hero=f"{IMG}/WZ6tlnrd8xNMH2I5zl26dv1xRg.jpg", kind="leaf", parent=("Trening wydolnościowy", "/kilimandzaro/trening/wydolnosciowy/")),
+    "kilimandzaro/trening/wydolnosciowy/strefy-tetna":        dict(title="Strefy tętna", hero=f"{IMG}/6b2f1WyBiL6sxFxhAdxatYLPYQE.jpg", kind="leaf", parent=("Trening wydolnościowy", "/kilimandzaro/trening/wydolnosciowy/")),
+    "kilimandzaro/trening/wydolnosciowy/czynniki-wplywajace": dict(title="Czynniki wpływające na wydolność", hero=f"{IMG}/d14dAiWQX8VksLF4hQwqBmNmQ.jpg", kind="leaf", parent=("Trening wydolnościowy", "/kilimandzaro/trening/wydolnosciowy/")),
 
     "kilimandzaro/trening/oporowy": dict(
-        title="Trening oporowy", hero=f"{IMG}/luNxOWwpbFhvfKuIy3kkUVInMY.jpg", kind="hub",
+        title="Trening oporowy", hero=f"{IMG}/oaRhhnXe0kJ7TaAXm2P5iZL0vQ.jpg", kind="hub",
         parent=("Trening", "/kilimandzaro/trening/"),
         # Przycisk PDF (link Google Drive). Etykietę zmień tutaj, jeśli w oryginale była inna.
         pdf=("Plan treningu oporowego do pobrania",
              "https://drive.google.com/file/d/1W4VATzz3GqzsiDaGhqxJ2HZplA3OrYB0/view"),
         children=[
             ("Core",            "/kilimandzaro/trening/oporowy/core/",          "Brzuch i stabilny tułów.", f"{IMG}/ptt1MbUgNPHImTFg0hHE1hSa1eA.jpg"),
-            ("Nogi i pośladki", "/kilimandzaro/trening/oporowy/nogi-posladki/", "Motor podejść i zejść.", f"{IMG}/WZ6tlnrd8xNMH2I5zl26dv1xRg.jpg"),
-            ("Plecy i barki",   "/kilimandzaro/trening/oporowy/plecy-barki/",   "Nośność pod plecakiem.", f"{IMG}/luNxOWwpbFhvfKuIy3kkUVInMY.jpg"),
-            ("Stabilizacja",    "/kilimandzaro/trening/oporowy/stabilizacja/",  "Kontrola i równowaga.", f"{IMG}/fytbLmLZUxa0J5Ki5kxiopTog.jpg"),
+            ("Nogi i pośladki", "/kilimandzaro/trening/oporowy/nogi-posladki/", "Motor podejść i zejść.", f"{IMG}/e8ZA0loBASEZzZPg6nXwuyj0Y.jpg"),
+            ("Plecy i barki",   "/kilimandzaro/trening/oporowy/plecy-barki/",   "Nośność pod plecakiem.", f"{IMG}/oDVoWEHK9CNfpHQAXApQzQKsrk.jpg"),
+            ("Stabilizacja",    "/kilimandzaro/trening/oporowy/stabilizacja/",  "Kontrola i równowaga.", f"{IMG}/XLVWPEecS0ldtP6UoSSC1dXOMx4.jpg"),
         ]),
     "kilimandzaro/trening/oporowy/core":          dict(title="Core", hero=f"{IMG}/ptt1MbUgNPHImTFg0hHE1hSa1eA.jpg", kind="leaf", parent=("Trening oporowy", "/kilimandzaro/trening/oporowy/")),
-    "kilimandzaro/trening/oporowy/nogi-posladki": dict(title="Nogi i pośladki", hero=f"{IMG}/WZ6tlnrd8xNMH2I5zl26dv1xRg.jpg", kind="leaf", parent=("Trening oporowy", "/kilimandzaro/trening/oporowy/")),
-    "kilimandzaro/trening/oporowy/plecy-barki":   dict(title="Plecy i barki", hero=f"{IMG}/luNxOWwpbFhvfKuIy3kkUVInMY.jpg", kind="leaf", parent=("Trening oporowy", "/kilimandzaro/trening/oporowy/")),
-    "kilimandzaro/trening/oporowy/stabilizacja":  dict(title="Stabilizacja", hero=f"{IMG}/fytbLmLZUxa0J5Ki5kxiopTog.jpg", kind="leaf", parent=("Trening oporowy", "/kilimandzaro/trening/oporowy/")),
+    "kilimandzaro/trening/oporowy/nogi-posladki": dict(title="Nogi i pośladki", hero=f"{IMG}/e8ZA0loBASEZzZPg6nXwuyj0Y.jpg", kind="leaf", parent=("Trening oporowy", "/kilimandzaro/trening/oporowy/")),
+    "kilimandzaro/trening/oporowy/plecy-barki":   dict(title="Plecy i barki", hero=f"{IMG}/oDVoWEHK9CNfpHQAXApQzQKsrk.jpg", kind="leaf", parent=("Trening oporowy", "/kilimandzaro/trening/oporowy/")),
+    "kilimandzaro/trening/oporowy/stabilizacja":  dict(title="Stabilizacja", hero=f"{IMG}/XLVWPEecS0ldtP6UoSSC1dXOMx4.jpg", kind="leaf", parent=("Trening oporowy", "/kilimandzaro/trening/oporowy/")),
 }
 
 # footer photo strip
