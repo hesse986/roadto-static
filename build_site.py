@@ -418,6 +418,7 @@ def footer():
     <nav>{sec_links}</nav>
   </div>
 </footer>
+<script src="/assets/js/skrot.js?v={CSS_VER}" defer></script>
 </body>
 </html>
 """
