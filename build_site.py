@@ -320,7 +320,7 @@ def head(title, desc, body_class=""):
 <meta name="description" content="{esc(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v={CSS_VER}">
 </head>
 <body{bc}>
@@ -354,8 +354,23 @@ ARROW = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="cu
          '<path d="M5 12h14M13 6l6 6-6 6"/></svg>')
 
 
+# Baner dla posiadaczy książki (D-S93-06, właściciel 3.12): gotowy, ale WYŁĄCZONY do otwarcia firmy.
+# Włączenie: BOOK_OFFER_ENABLED = True + docelowy adres w BOOK_OFFER_URL, potem `python3 build_site.py`.
+BOOK_OFFER_ENABLED = False
+BOOK_OFFER_URL = "https://roadtokili.vercel.app/pl"  # do podmiany na docelową domenę RoadToKili przed włączeniem
+BOOK_OFFER_TEXT = ("<strong>Masz książkę Road to Kilimandżaro?</strong> Odbierz bezpłatny dostęp do "
+                   "interaktywnego przewodnika i poznaj wyprawy z autorami książki.")
+
+
+def book_offer():
+    if not BOOK_OFFER_ENABLED:
+        return ""
+    return (f'<aside class="book-offer"><div class="book-offer__inner"><p>{BOOK_OFFER_TEXT}</p>'
+            f'<a href="{BOOK_OFFER_URL}">Zobacz RoadToKili</a></div></aside>\n')
+
+
 def hero(title, desc, hero_img, crumbs_html="", extra="", cls=""):
-    return f"""<section class="hero {cls}">
+    return book_offer() + f"""<section class="hero {cls}">
   <div class="hero__media"><img src="{hero_img}" alt=""></div>
   <div class="hero__inner">
     {crumbs_html}

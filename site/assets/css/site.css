@@ -5,31 +5,34 @@
    ========================================================================= */
 
 :root {
-  --forest-900: #0e231d;
-  --forest-800: #163b31;
-  --forest-700: #1f4f43;
-  --forest-600: #2c6354;
+  /* Paleta RoadToKili (src/lib/brandPalette.ts w repo roadtokili, D-S93-06): forest, sage,
+     cream, sand, stone + akcent pomarańczowy primary.deep. Nazwy zmiennych zostają stare,
+     zmieniają się tylko wartości. */
+  --forest-900: #183528;   /* forest */
+  --forest-800: #1f3f31;
+  --forest-700: #35584A;   /* sage */
+  --forest-600: #4a6b5c;
 
-  --paper:   #f3eee2;
-  --paper-2: #fbf7ee;
-  --card:    #fffdf8;
+  --paper:   #F5F1E8;      /* cream */
+  --paper-2: #FAF7F0;
+  --card:    #FFFDF8;
 
-  --ink:    #1b211d;
-  --muted:  #6c675c;
-  --line:   #e6ddca;
+  --ink:    #2b3a30;
+  --muted:  #6f6a60;       /* ciemniejszy stone dla kontrastu tekstu */
+  --line:   #E3D8C2;
 
-  --gold:      #d4a431;
-  --gold-soft: #ecd49a;
-  --rust:      #b8503a;
+  --gold:      #C4500A;    /* primary.deep — akcent (ikony, wyróżnienia) */
+  --gold-soft: #D8C7A4;    /* sand — tło aktywnej zakładki, plakietki */
+  --rust:      #A54B0F;    /* primary.ink */
 
   --maxw: 1180px;
   --readw: 760px;
   --radius: 18px;
-  --shadow: 0 22px 60px rgba(14, 35, 29, .14);
-  --shadow-sm: 0 8px 24px rgba(14, 35, 29, .08);
+  --shadow: 0 22px 60px rgba(24, 53, 40, .14);
+  --shadow-sm: 0 8px 24px rgba(24, 53, 40, .08);
 
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-display: "Geist", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -829,3 +832,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 /* Filmy przy ćwiczeniach (playlista trenera, 3.12.2026) */
 .ex-video { position: relative; width: 100%; max-width: 640px; aspect-ratio: 16 / 9; margin: 8px 0 16px; border-radius: 10px; overflow: hidden; background: #111; }
 .ex-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+
+/* Baner dla posiadaczy książki (D-S93-06) — renderowany tylko gdy BOOK_OFFER_ENABLED w build_site.py */
+.book-offer { background: var(--forest-900); color: #fff; }
+.book-offer__inner { max-width: var(--maxw); margin: 0 auto; padding: 14px 22px; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.book-offer p { margin: 0; font-size: 15px; line-height: 1.45; }
+@media (max-width: 600px) { .book-offer__inner { padding: 10px 16px; gap: 10px; } .book-offer p { font-size: 13.5px; } .book-offer a { padding: 7px 14px; font-size: 14px; } }
+.book-offer strong { color: var(--gold-soft); }
+.book-offer a { background: var(--gold); color: #fff; text-decoration: none; padding: 9px 16px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
