@@ -18,6 +18,7 @@ import re
 import html as html_mod
 from pathlib import Path
 
+from training_videos import VIDEOS as TRAINING_VIDEOS
 from sprzet_data import INTRO as SPRZET_INTRO, CHECKLIST_PDF, SPRZET_SECTIONS
 from safari_data import SAFARI_INTRO, SAFARI_ATTRACTIONS
 from zdrowie_data import (ZDROWIE_INTRO, SZCZEPIENIA_INTRO, VACCINES, PRAKTYCZNE,
@@ -925,13 +926,20 @@ def build_training_exercise(slug, cfg):
         if ex["tip"]:
             tip = (f'<div class="ex-tip"><p class="ex-tip__h">{BULB}'
                    f'Wskazówka trenera</p><p>{esc(ex["tip"])}</p></div>')
+        vid = TRAINING_VIDEOS.get(ex["title"].strip())
+        video = ""
+        if vid:
+            video = (f'<div class="ex-video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" '
+                     f'title="{esc(ex["title"])} — film" loading="lazy" '
+                     f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" '
+                     f'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>')
         open_attr = " open" if first_open else ""
         first_open = False
         blocks.append(
             f'<details class="chapter"{open_attr}>'
             f'<summary><span class="chapter__num chapter__num--glyph">▲</span>'
             f'<span class="chapter__title">{esc(ex["title"])}</span>{CHEV}</summary>'
-            f'<div class="chapter__body">{sub}<div class="ex-body">{body}</div>{tip}</div>'
+            f'<div class="chapter__body">{sub}{video}<div class="ex-body">{body}</div>{tip}</div>'
             f'</details>'
         )
 
