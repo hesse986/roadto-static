@@ -19,6 +19,7 @@ import html as html_mod
 from pathlib import Path
 
 from training_videos import VIDEOS as TRAINING_VIDEOS
+from trening_data import STREFY_INTRO, STREFY, STREFY_OUTRO, REGENERACJA_TITLE, REGENERACJA
 from sprzet_data import INTRO as SPRZET_INTRO, CHECKLIST_PDF, SPRZET_SECTIONS
 from safari_data import SAFARI_INTRO, SAFARI_ATTRACTIONS
 from zdrowie_data import (ZDROWIE_INTRO, SZCZEPIENIA_INTRO, VACCINES, PRAKTYCZNE,
@@ -304,6 +305,10 @@ def esc(s: str) -> str:
     return html_mod.escape(s, quote=False)
 
 
+import hashlib as _hashlib
+CSS_VER = _hashlib.md5((Path(__file__).parent / "site" / "assets" / "css" / "site.css").read_bytes()).hexdigest()[:8]
+
+
 def head(title, desc, body_class=""):
     bc = f' class="{body_class}"' if body_class else ""
     return f"""<!doctype html>
@@ -316,7 +321,7 @@ def head(title, desc, body_class=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={CSS_VER}">
 </head>
 <body{bc}>
 """
@@ -986,7 +991,35 @@ def _zd_block(b):
     if kind == "table":
         _, cap, cols, rows = b
         return _gear_table(cap, cols, rows)
+    if kind == "tip":
+        return (f'<div class="ex-tip"><p class="ex-tip__h">{BULB}'
+                f'Wskazówka trenera</p><p>{_rich(b[1])}</p></div>')
     return ""
+
+
+def build_numbered(slug, cfg, intro, chapters, outro="", heading=""):
+    """Strona z numerowanymi rozwijanymi sekcjami z modułu danych (Strefy tętna, Regeneracja)."""
+    lead = f'<div class="lead-block"><p>{esc(intro)}</p></div>' if intro else ""
+    head_html = f'<h2 class="divider">{esc(heading)}</h2>' if heading else ""
+    acc = []
+    for i, ch in enumerate(chapters, 1):
+        body = "".join(_zd_block(b) for b in ch["blocks"])
+        open_attr = " open" if i == 1 else ""
+        acc.append(
+            f'<details class="chapter"{open_attr}>'
+            f'<summary><span class="chapter__num">{i}</span>'
+            f'<span class="chapter__title">{esc(ch["title"])}</span>{CHEV}</summary>'
+            f'<div class="chapter__body">{body}</div></details>'
+        )
+    out = f'<div class="lead-block"><p>{esc(outro)}</p></div>' if outro else ""
+    html = (
+        head(cfg["title"], cfg.get("desc", f'{cfg["title"]} — RoadTo Kilimandżaro.'), "page-trening")
+        + nav(cfg.get("nav_current", "trening"))
+        + hero(cfg["title"], cfg.get("desc", ""), cfg["hero"], crumbs_html=crumbs(cfg.get("parent")))
+        + f'<main class="content"><div class="content__col">{lead}{head_html}{"".join(acc)}{out}</div></main>'
+        + footer()
+    )
+    return write(slug + "/index.html", html)
 
 
 def build_zdrowie(cfg):
@@ -1068,6 +1101,10 @@ def main():
             "kilimandzaro/trening/oporowy/stabilizacja",
         ):
             built.append(build_training_exercise(slug, cfg))
+        elif slug == "kilimandzaro/trening/wydolnosciowy/strefy-tetna":
+            built.append(build_numbered(slug, cfg, STREFY_INTRO, STREFY, STREFY_OUTRO))
+        elif slug == "kilimandzaro/trening/regeneracja":
+            built.append(build_numbered(slug, cfg, "", REGENERACJA, heading=REGENERACJA_TITLE))
         elif cfg["kind"] == "hub":
             built.append(build_hub(slug, cfg))
         else:
